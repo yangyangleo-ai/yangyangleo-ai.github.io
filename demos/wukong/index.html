@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>齐天大圣 · 破框 3D 全息收藏卡（Antigravity × Nano Banana 3）</title>
+<style>
+  :root {
+    --gold: #f0c975;
+    --gold-deep: #b68432;
+    --crimson: #c82a22;
+    --bg: #06080e;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100vw; height: 100vh; overflow: hidden;
+    background: radial-gradient(circle at 50% 42%, #1a1524 0%, #090b12 58%, #040508 100%);
+    color: #f8f2e2;
+    font-family: "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    display: flex; align-items: center; justify-content: center;
+    user-select: none;
+  }
+
+  /* Ambient studio backdrop glow */
+  .studio-glow {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background:
+      radial-gradient(circle at 30% 25%, rgba(240, 180, 60, 0.14), transparent 42%),
+      radial-gradient(circle at 72% 75%, rgba(200, 42, 34, 0.14), transparent 46%);
+  }
+
+  /* Top-left sleek badge */
+  .header {
+    position: fixed; top: 24px; left: 28px; z-index: 40;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .header-pill {
+    background: linear-gradient(135deg, #c82a22, #8f1812);
+    border: 1px solid rgba(240, 201, 117, 0.75);
+    color: #fff3d2; font-weight: 900; font-size: 13px; letter-spacing: 0.12em;
+    padding: 6px 14px; border-radius: 99px;
+    box-shadow: 0 6px 20px rgba(200, 42, 34, 0.45);
+  }
+  .header-title { font-size: 15px; font-weight: 700; color: #e2d8c0; letter-spacing: 0.08em; }
+
+  /* 3D Perspective Stage */
+  .scene {
+    position: relative; z-index: 10;
+    width: 100vw; height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    perspective: 1400px;
+  }
+
+  /* The 3D Collector Card — PURE preserve-3d! */
+  .card {
+    position: relative;
+    width: min(460px, 60vh);
+    aspect-ratio: 3 / 4;
+    transform-style: preserve-3d;
+    will-change: transform;
+    cursor: grab;
+  }
+
+  /* Base Card Shell (L1 Storm BG + L2 Holo Foil + L3 Gold Frame) */
+  .card-layer {
+    position: absolute; inset: 0;
+    border-radius: 26px;
+    transform-style: flat;
+    transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s ease, outline 0.5s ease;
+    pointer-events: none;
+  }
+
+  /* L1: Celestial Storm Background (clipped to card shape) */
+  .l1-bg {
+    overflow: hidden;
+    background: #0a0c14;
+    box-shadow: 0 38px 90px rgba(0, 0, 0, 0.85), 0 0 60px rgba(240, 180, 60, 0.18);
+  }
+  .l1-bg img {
+    width: 112%; height: 112%; margin: -6% 0 0 -6%;
+    object-fit: cover; display: block;
+    transition: transform 0.12s ease-out;
+  }
+
+  /* L2: Real-Time Rainbow Holographic Foil Shimmer */
+  .l2-holo {
+    overflow: hidden;
+    border-radius: 26px;
+    background:
+      linear-gradient(115deg,
+        transparent 18%,
+        rgba(255, 224, 120, 0.42) 34%,
+        rgba(72, 226, 255, 0.38) 48%,
+        rgba(255, 90, 170, 0.34) 60%,
+        rgba(255, 232, 150, 0.42) 72%,
+        transparent 86%);
+    background-size: 240% 240%;
+    mix-blend-mode: color-dodge;
+    opacity: 0.72;
+    transition: opacity 0.4s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .l2-holo.off { opacity: 0; }
+  .card.exploded .l2-holo {
+    mix-blend-mode: normal;
+    opacity: 0.52;
+  }
+
+  /* Specular glare highlight inside L2 */
+  .l2-glare {
+    position: absolute; inset: 0; border-radius: 26px;
+    background: radial-gradient(circle at 50% 50%, rgba(255, 248, 220, 0.38) 0%, transparent 56%);
+  }
+
+  /* L3: Ornate Gilded Collector Frame & Typography */
+  .l3-frame {
+    border: 4px solid #e8c26b;
+    box-shadow:
+      inset 0 0 0 3px rgba(10, 12, 18, 0.75),
+      inset 0 0 0 6px rgba(240, 201, 117, 0.55),
+      0 0 24px rgba(240, 201, 117, 0.25);
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 18px;
+  }
+  .frame-top {
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .ssr-badge {
+    background: linear-gradient(135deg, #c82a22, #7a120d);
+    border: 1.5px solid #f5d88c;
+    color: #fff3d2; font-weight: 900; font-size: 13px; letter-spacing: 0.1em;
+    padding: 5px 13px; border-radius: 99px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.55);
+  }
+  .serial-no {
+    font-family: Consolas, monospace; font-size: 13px; font-weight: 800;
+    color: #f5d88c; text-shadow: 0 2px 8px rgba(0,0,0,0.9);
+    background: rgba(8, 10, 16, 0.72); padding: 4px 10px; border-radius: 8px;
+    border: 1px solid rgba(240, 201, 117, 0.45);
+  }
+  .frame-bottom {
+    background: linear-gradient(180deg, rgba(10,12,18,0.82), rgba(6,8,14,0.94));
+    border: 1.5px solid rgba(240, 201, 117, 0.72);
+    border-radius: 16px; padding: 14px 18px;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.65);
+  }
+  .card-name {
+    font-size: 28px; font-weight: 900; letter-spacing: 0.08em;
+    background: linear-gradient(180deg, #fff9e6 0%, #f0c975 60%, #c68d34 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .card-sub {
+    margin-top: 4px; font-size: 12px; letter-spacing: 0.14em;
+    color: #cbd5e1; display: flex; justify-content: space-between; align-items: center;
+  }
+  .card-sub strong { color: #f6d786; font-size: 13px; }
+
+  /* L4: POP-OUT MONKEY KING HERO (extends OUTSIDE card frame — overflow visible!) */
+  .l4-hero {
+    inset: -11% -14% -4% -14%;
+    width: 128%; height: 115%;
+    border-radius: 0;
+  }
+  .l4-hero img {
+    width: 100%; height: 100%; object-fit: contain; display: block;
+    filter: drop-shadow(0 22px 24px rgba(0, 0, 0, 0.72));
+  }
+
+  /* L5: EXTREME NEAR-LENS EMBERS & SHATTERED ROCKS (closest to viewer!) */
+  .l5-embers {
+    inset: -10% -12%;
+    width: 124%; height: 120%;
+    border-radius: 0;
+  }
+  .l5-embers img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    filter: drop-shadow(0 12px 18px rgba(255, 140, 20, 0.45));
+  }
+
+  /* Layer X-Ray Badges (visible when exploded!) */
+  .l-tag {
+    position: absolute; top: 10px; right: 10px;
+    background: rgba(8, 12, 20, 0.90);
+    border: 1.5px solid #f0c975; color: #fde68a;
+    font-size: 12px; font-weight: 800; padding: 5px 12px; border-radius: 99px;
+    opacity: 0; transform: translateY(-6px);
+    transition: opacity 0.45s ease, transform 0.45s ease;
+    white-space: nowrap;
+  }
+  .card.exploded .card-layer {
+    outline: 2px solid rgba(240, 201, 117, 0.82);
+  }
+  .card.exploded .l-tag { opacity: 1; transform: translateY(0); }
+
+  /* Live Ember Particles Canvas */
+  #spark-cv { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 25; }
+
+  /* Bottom interactive dock */
+  .dock {
+    position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%); z-index: 50;
+    display: flex; align-items: center; gap: 8px;
+    padding: 8px 12px; border-radius: 99px;
+    background: rgba(10, 13, 22, 0.84);
+    border: 1px solid rgba(240, 201, 117, 0.42);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.65);
+  }
+  .btn {
+    border: 1px solid rgba(255,255,255,0.14);
+    background: rgba(255,255,255,0.06);
+    color: #efe5ce; font-size: 13px; font-weight: 700;
+    padding: 8px 16px; border-radius: 99px; cursor: pointer;
+    transition: all 0.25s ease;
+  }
+  .btn:hover { background: rgba(240, 201, 117, 0.22); border-color: #f0c975; color: #fff; }
+  .btn.active { background: linear-gradient(135deg, #f0c975, #c48e32); color: #0b0e16; border-color: #fde68a; }
+</style>
+</head>
+<body>
+<div class="studio-glow"></div>
+
+<div class="header">
+  <div class="header-pill">SSR · 破框 3D 全息卡</div>
+  <div class="header-title">齐天大圣 · 孙悟空（Antigravity × Nano Banana 3 · @羊羊Leo）</div>
+</div>
+
+<div class="scene">
+  <div class="card" id="card">
+    <!-- L1: Storm Background -->
+    <div class="card-layer l1-bg" id="l1">
+      <img src="assets/l1-storm-bg.jpg" id="bgImg" alt="天宫风暴底景">
+      <div class="l-tag">L1 · 南天门雷电底景</div>
+    </div>
+
+    <!-- L2: Holographic Rainbow Foil -->
+    <div class="card-layer l2-holo" id="l2">
+      <div class="l2-glare" id="glare"></div>
+      <div class="l-tag">L2 · 实时彩虹镭射全息层</div>
+    </div>
+
+    <!-- L3: Ornate Gilded Card Frame & Typography -->
+    <div class="card-layer l3-frame" id="l3">
+      <div class="frame-top">
+        <div class="ssr-badge">SSR · 天命限定</div>
+        <div class="serial-no">NO.001 / 2026</div>
+      </div>
+      <div class="frame-bottom">
+        <div class="card-name">齐天大圣 · 孙悟空</div>
+        <div class="card-sub">
+          <span>SUN WUKONG · GREAT SAGE</span>
+          <strong>战力 ∞ · 如意金箍棒</strong>
+        </div>
+      </div>
+      <div class="l-tag">L3 · 暗金卡框与烫金铭文</div>
+    </div>
+
+    <!-- L4: POP-OUT 3D MONKEY KING (floats high IN FRONT OF card frame!) -->
+    <div class="card-layer l4-hero" id="l4">
+      <img src="assets/l4-wukong-hero.png" id="heroImg" alt="齐天大圣破框主角">
+      <div class="l-tag">L4 · 破框齐天大圣（RGBA 透明层）</div>
+    </div>
+
+    <!-- L5: EXTREME NEAR-LENS EMBERS & ROCKS -->
+    <div class="card-layer l5-embers" id="l5">
+      <img src="assets/l5-near-embers.png" alt="贴脸火焰火星碎石">
+      <div class="l-tag">L5 · 贴脸火星与碎石（RGBA 透明层）</div>
+    </div>
+  </div>
+</div>
+
+<canvas id="spark-cv"></canvas>
+
+<div class="dock">
+  <button class="btn" id="btnPlay" style="background:linear-gradient(135deg,#dc2626,#991b1b);border-color:#fde68a;color:#fff;">▶ 播放《齐天大圣》配音</button>
+  <button class="btn active" id="btnAuto">自动 8 字展示</button>
+  <button class="btn" id="btnExplode">3D 炸开 5 层</button>
+  <button class="btn active" id="btnHolo">全息镭射：开</button>
+</div>
+
+<audio id="wukongAudio" src="audio/齐天大圣.mp3" preload="auto"></audio>
+
+<script>
+(() => {
+  const card = document.getElementById('card');
+  const l1 = document.getElementById('l1');
+  const l2 = document.getElementById('l2');
+  const l3 = document.getElementById('l3');
+  const l4 = document.getElementById('l4');
+  const l5 = document.getElementById('l5');
+  const bgImg = document.getElementById('bgImg');
+  const heroImg = document.getElementById('heroImg');
+  const glare = document.getElementById('glare');
+
+  let mx = 0, my = 0, tmx = 0, tmy = 0;
+  let autoMode = true, exploded = false, holoOn = true;
+
+  window.addEventListener('pointermove', (e) => {
+    tmx = (e.clientX / window.innerWidth - 0.5) * 2;
+    tmy = (e.clientY / window.innerHeight - 0.5) * 2;
+  });
+
+  const btnAuto = document.getElementById('btnAuto');
+  btnAuto.addEventListener('click', () => {
+    autoMode = !autoMode;
+    btnAuto.classList.toggle('active', autoMode);
+  });
+
+  const btnExplode = document.getElementById('btnExplode');
+  btnExplode.addEventListener('click', () => {
+    exploded = !exploded;
+    btnExplode.classList.toggle('active', exploded);
+    card.classList.toggle('exploded', exploded);
+  });
+
+  const btnHolo = document.getElementById('btnHolo');
+  btnHolo.addEventListener('click', () => {
+    holoOn = !holoOn;
+    btnHolo.classList.toggle('active', holoOn);
+    btnHolo.textContent = holoOn ? '全息镭射：开' : '全息镭射：关';
+    l2.classList.toggle('off', !holoOn);
+  });
+
+  const btnPlay = document.getElementById('btnPlay');
+  const wukongAudio = document.getElementById('wukongAudio');
+  let audioOn = false;
+  btnPlay.addEventListener('click', () => {
+    if (!audioOn) {
+      wukongAudio.currentTime = 0;
+      wukongAudio.play();
+      audioOn = true;
+      autoMode = true;
+      btnAuto.classList.add('active');
+      btnPlay.textContent = '■ 停止配音';
+    } else {
+      wukongAudio.pause();
+      wukongAudio.currentTime = 0;
+      audioOn = false;
+      btnPlay.textContent = '▶ 播放《齐天大圣》配音';
+    }
+  });
+  wukongAudio.addEventListener('ended', () => {
+    audioOn = false;
+    btnPlay.textContent = '▶ 重播《齐天大圣》配音';
+  });
+
+  // Floating molten gold embers canvas
+  const cv = document.getElementById('spark-cv'), g = cv.getContext('2d');
+  function resize() { cv.width = window.innerWidth; cv.height = window.innerHeight; }
+  resize(); window.addEventListener('resize', resize);
+  const embers = Array.from({length: 55}, () => ({
+    x: Math.random(), y: Math.random(),
+    r: 1.2 + Math.random() * 2.8,
+    vy: 0.04 + Math.random() * 0.08,
+    vx: (Math.random() - 0.5) * 0.025,
+    ph: Math.random() * 6.28
+  }));
+
+  function loop(now) {
+    const t = now * 0.001;
+    const ax = autoMode ? Math.sin(t * 1.15) * 0.78 : tmx;
+    const ay = autoMode ? Math.sin(t * 2.3) * 0.42 : tmy;
+    mx += (ax - mx) * 0.08;
+    my += (ay - my) * 0.08;
+
+    // Update holographic rainbow shimmer & specular glare position
+    const hx = 50 + mx * 45;
+    const hy = 50 + my * 45;
+    l2.style.backgroundPosition = `${hx.toFixed(1)}% ${hy.toFixed(1)}%`;
+    glare.style.background = `radial-gradient(circle at ${hx.toFixed(1)}% ${hy.toFixed(1)}%, rgba(255,248,220,0.44) 0%, transparent 54%)`;
+
+    if (exploded) {
+      // Dramatic 5-layer Z-exploded holographic inspection view!
+      const ry = -46 + mx * 18;
+      const rx = 12 - my * 10;
+      card.style.transform = `translateZ(-180px) scale(0.76) rotateY(${ry.toFixed(2)}deg) rotateX(${rx.toFixed(2)}deg)`;
+      l1.style.transform = `translate3d(-150px, 0, -240px)`;
+      l2.style.transform = `translate3d(-75px, 0, -110px)`;
+      l3.style.transform = `translate3d(0px, 0, 20px)`;
+      l4.style.transform = `translate3d(90px, 0, 175px)`;
+      l5.style.transform = `translate3d(175px, 0, 320px)`;
+    } else {
+      // Intense naked-eye 3D pop-out card tilt!
+      const ry = mx * 24;
+      const rx = -my * 18;
+      card.style.transform = `rotateY(${ry.toFixed(2)}deg) rotateX(${rx.toFixed(2)}deg)`;
+      l1.style.transform = `translateZ(-40px)`;
+      bgImg.style.transform = `translate3d(${(-mx * 18).toFixed(1)}px, ${(-my * 14).toFixed(1)}px, 0)`;
+      l2.style.transform = `translateZ(0px)`;
+      l3.style.transform = `translateZ(18px)`;
+      // Monkey King floats +95px IN FRONT OF the gilded card frame & casts dynamic shadow!
+      l4.style.transform = `translate3d(${(mx * 16).toFixed(1)}px, ${(my * 12).toFixed(1)}px, 95px) scale(1.03)`;
+      heroImg.style.filter = `drop-shadow(${(-mx * 26).toFixed(1)}px ${(22 - my * 18).toFixed(1)}px 22px rgba(0,0,0,0.78))`;
+      // Extreme near-lens embers float +165px closest to viewer!
+      l5.style.transform = `translate3d(${(mx * 34).toFixed(1)}px, ${(my * 24).toFixed(1)}px, 165px) scale(1.06)`;
+    }
+
+    // Draw drifting golden embers
+    const W = cv.width, H = cv.height;
+    g.clearRect(0, 0, W, H);
+    embers.forEach(e => {
+      e.y -= e.vy * 0.016;
+      e.x += (e.vx + Math.sin(t * 2 + e.ph) * 0.008) * 0.016;
+      if (e.y < -0.05) { e.y = 1.05; e.x = Math.random(); }
+      const alpha = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * 5 + e.ph));
+      g.fillStyle = `rgba(255, 198, 86, ${(alpha * 0.78).toFixed(2)})`;
+      g.beginPath(); g.arc(e.x * W, e.y * H, e.r, 0, Math.PI * 2); g.fill();
+    });
+
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

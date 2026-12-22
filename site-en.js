@@ -62,6 +62,27 @@ const films = {
     file: 'one-cubic',
     portrait: false,
     description: 'High-impact international brand film combining 3D visual identity, rhythmic cutting, and futuristic sound design from concept to final master.'
+  },
+  'wukong-holo': {
+    title: 'Nano Banana 3 — Wukong 3D Holographic Card (2.5D)',
+    category: 'DEC 2026 PERSONAL IP / INTERACTIVE 2.5D',
+    file: 'wukong-holo',
+    portrait: false,
+    description: 'Hands-on Nano Banana 3 layered RGBA decomposition turned into a 3D tilt holographic card with multi-layer depth breakout, particle lighting, and original sound design.'
+  },
+  'jianlai-25d': {
+    title: 'Nano Banana 3 — Jianlai 7-Layer 2.5D Cinema Parallax',
+    category: 'DEC 2026 PERSONAL IP / 7-LAYER 2.5D',
+    file: 'jianlai-25d',
+    portrait: false,
+    description: '7-layer cinema depth parallax built with official character anchor consistency, layered atmospheric ink compositing, and programmatic 2.5D camera motion.'
+  },
+  'astra-webgl-intro': {
+    title: 'GPT-6.3 Astra — WebGL GLSL 3D 5-Beat Intro & Review',
+    category: 'DEC 2026 PERSONAL IP / OPENFILM v0.5.5',
+    file: 'astra-webgl-intro',
+    portrait: false,
+    description: 'High-energy opening excerpt featuring a custom WebGL GLSL 3D 5-beat intro wall, real demo clips, bilingual subtitles, and -14.2 LUFS broadcast loudness mastering.'
   }
 };
 
