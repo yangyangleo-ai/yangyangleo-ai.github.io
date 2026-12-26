@@ -9,6 +9,7 @@ const films={
   jarvis:{title:'Jarvis · 品牌宣传片',category:'INTERNATIONAL PROJECT / 06:36',file:'jarvis',portrait:false,description:'境外品牌合作项目。品牌方提出制作需求，由杨宗霖负责创意构思及整片制作落地。围绕品牌信息与应用场景展开，结合动态视觉、图形动画和剪辑包装完成整片交付。'},
   nebura:{title:'Nebura · 品牌宣传片',category:'INTERNATIONAL PROJECT / 02:58',file:'nebura',portrait:false,description:'境外品牌合作项目。品牌方提出制作需求，由杨宗霖负责创意构思及整片制作落地。将品牌理念与技术概念转为影像叙事，串联场景、图形与声音。'},
   'one-cubic':{title:'One Cubic · 品牌影像',category:'INTERNATIONAL PROJECT / 00:55',file:'one-cubic',portrait:false,description:'境外品牌合作项目。品牌方提出制作需求，由杨宗霖负责创意构思及整片制作落地。以品牌标识、三维视觉与节奏化剪辑建立科技感。'},
+  'sun-shines-anime':{title:'《太阳当空照》90 秒 AI 动画短片（可灵 4.5 × 2 张锚点图）',category:'2026.12 个人 IP 实测 / 可灵 4.5 动画 / 01:30',file:'sun-shines-anime',portrait:false,description:'仅用 2 张 Midjourney V9 锚点图 + 2 条可灵 4.5 超长镜头（43s + 45s）直出的 90 秒无台词完整动画短片，经 5 种画风横评与 480P 样片低成本试错打磨完成。'},
   'wukong-holo':{title:'Nano Banana 3 ·《齐天大圣》3D 全息破框收藏卡',category:'2026.12 个人 IP 实测 / 交互 2.5D',file:'wukong-holo',portrait:false,description:'基于 Nano Banana 3 分层 RGBA 拆件与 CSS/Web 3D 视差实现的破框全息收藏卡演示片（同步提供网页实时交互体验版）。'},
   'jianlai-25d':{title:'Nano Banana 3 ·《剑来》7 层电影纵深 2.5D',category:'2026.12 个人 IP 实测 / 7 层视差',file:'jianlai-25d',portrait:false,description:'官方角色锚点 7 层电影纵深 2.5D 演示片，结合水墨氛围分层合成与代码化 2.5D 运镜。'},
   'astra-webgl-intro':{title:'《GPT-6.3 Astra 实测》WebGL GLSL 真 3D 五拍片头',category:'2026.12 个人 IP 实测 / OpenFilm v0.5.5',file:'astra-webgl-intro',portrait:false,description:'高能开头与 WebGL GLSL 真 3D 五拍电影级片头节选，含 5 屏真实样片飞入视频墙、双语字幕与 -14.2 LUFS 广播级混音。'}

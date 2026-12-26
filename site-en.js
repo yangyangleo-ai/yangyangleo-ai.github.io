@@ -63,6 +63,13 @@ const films = {
     portrait: false,
     description: 'High-impact international brand film combining 3D visual identity, rhythmic cutting, and futuristic sound design from concept to final master.'
   },
+  'sun-shines-anime': {
+    title: 'When the Sun Shines (太阳当空照) — 90s AI Animated Short',
+    category: 'DEC 2026 PERSONAL IP / KLING 4.5 × MJ V9 / 01:30',
+    file: 'sun-shines-anime',
+    portrait: false,
+    description: '90-second dialogue-free animated short built from just 2 Midjourney V9 anchor frames and 2 continuous Kling 4.5 long shots (43s + 45s), validated via 5-style look-dev and low-cost 480P pre-viz.'
+  },
   'wukong-holo': {
     title: 'Nano Banana 3 — Wukong 3D Holographic Card (2.5D)',
     category: 'DEC 2026 PERSONAL IP / INTERACTIVE 2.5D',
